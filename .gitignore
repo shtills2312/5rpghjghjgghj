@@ -1,0 +1,7 @@
+node_modules
+.env
+*.log
+coverage
+apps/*/dist
+apps/*/.next
+apps/backend/prisma/dev.db
