@@ -1,0 +1,87 @@
+generator client { provider = "prisma-client-js" }
+
+datasource db { provider = "postgresql" url = env("DATABASE_URL") }
+
+enum Role { USER ADMIN }
+enum TransactionType { INCOME EXPENSE }
+enum BudgetPeriod { WEEK MONTH }
+
+model User {
+  id           String      @id @default(cuid())
+  email        String      @unique
+  passwordHash String
+  role         Role        @default(USER)
+  isBanned     Boolean     @default(false)
+  createdAt    DateTime    @default(now())
+  characters   Character[]
+  categories   Category[]
+  budgets      Budget[]
+}
+
+model Character {
+  id           String        @id @default(cuid())
+  userId       String
+  nickname     String
+  code         String        @unique
+  server       String?
+  createdAt    DateTime      @default(now())
+  user         User          @relation(fields: [userId], references: [id])
+  transactions Transaction[]
+  goals        Goal[]
+  templates    Template[]
+}
+
+model Category {
+  id       String          @id @default(cuid())
+  userId   String
+  name     String
+  type     TransactionType
+  color    String?
+  user     User            @relation(fields: [userId], references: [id])
+  txs      Transaction[]
+  budgets  Budget[]
+}
+
+model Transaction {
+  id         String          @id @default(cuid())
+  characterId String
+  type       TransactionType
+  amount     Int
+  categoryId String?
+  reasonText String
+  happenedAt DateTime        @default(now())
+  isDeleted  Boolean         @default(false)
+  createdAt  DateTime        @default(now())
+  character  Character       @relation(fields: [characterId], references: [id])
+  category   Category?       @relation(fields: [categoryId], references: [id])
+}
+
+model Budget {
+  id          String       @id @default(cuid())
+  userId      String
+  categoryId  String
+  limitAmount Int
+  period      BudgetPeriod
+  createdAt   DateTime     @default(now())
+  user        User         @relation(fields: [userId], references: [id])
+  category    Category     @relation(fields: [categoryId], references: [id])
+}
+
+model Goal {
+  id           String    @id @default(cuid())
+  characterId  String
+  title        String
+  targetAmount Int
+  createdAt    DateTime  @default(now())
+  character    Character @relation(fields: [characterId], references: [id])
+}
+
+model Template {
+  id          String          @id @default(cuid())
+  characterId String
+  type        TransactionType
+  amount      Int
+  categoryId  String?
+  reasonText  String
+  character   Character       @relation(fields: [characterId], references: [id])
+}
