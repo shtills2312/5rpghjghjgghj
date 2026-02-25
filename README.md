@@ -3,14 +3,42 @@
 Production-ready monorepo: NestJS + Prisma + PostgreSQL backend, Next.js frontend.
 
 ## Quick start (local)
+
+### macOS / Linux (bash, zsh)
 ```bash
-cp apps/backend/.env.example apps/backend/.env && cp apps/frontend/.env.example apps/frontend/.env && npm i && npm --workspace @gta5rp/backend run prisma:migrate && npm --workspace @gta5rp/backend run prisma:seed && npm run dev
+cp apps/backend/.env.example apps/backend/.env && cp apps/frontend/.env.example apps/frontend/.env && npm i && npm --workspace @gta5rp/backend run prisma:migrate:dev && npm --workspace @gta5rp/backend run prisma:seed && npm run dev
+```
+
+### Windows CMD
+```cmd
+copy apps\backend\.env.example apps\backend\.env && copy apps\frontend\.env.example apps\frontend\.env && npm i && npm --workspace @gta5rp/backend run prisma:migrate:dev && npm --workspace @gta5rp/backend run prisma:seed && npm run dev
+```
+
+### Windows PowerShell
+```powershell
+Copy-Item apps/backend/.env.example apps/backend/.env; Copy-Item apps/frontend/.env.example apps/frontend/.env; npm i; npm --workspace @gta5rp/backend run prisma:migrate:dev; npm --workspace @gta5rp/backend run prisma:seed; npm run dev
 ```
 
 ## Quick start (docker)
+
+### macOS / Linux (bash, zsh)
 ```bash
-docker compose up --build -d && docker compose exec backend npm run prisma:migrate && docker compose exec backend npm run prisma:seed
+docker compose up --build -d && docker compose exec backend npm run prisma:migrate:dev && docker compose exec backend npm run prisma:seed
 ```
+
+### Windows CMD
+```cmd
+docker compose up --build -d && docker compose exec backend npm run prisma:migrate:dev && docker compose exec backend npm run prisma:seed
+```
+
+### Windows PowerShell
+```powershell
+docker compose up --build -d; docker compose exec backend npm run prisma:migrate:dev; docker compose exec backend npm run prisma:seed
+```
+
+## If command is not recognized
+- `"cp" не является ...` → use `copy` (CMD) or `Copy-Item` (PowerShell), not `cp`.
+- `"docker" не является ...` → Docker Desktop is not installed (or CLI is not in PATH). Install Docker Desktop for Windows and reopen terminal.
 
 ## URLs
 - Frontend: http://localhost:3000
