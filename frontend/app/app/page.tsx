@@ -1,0 +1,1 @@
+export default function AppPage() { return <main className="p-8"><h2 className="text-2xl">Выбор персонажа</h2><p>Создайте персонажа через API /characters и откройте /app/[characterId]/dashboard.</p></main>; }

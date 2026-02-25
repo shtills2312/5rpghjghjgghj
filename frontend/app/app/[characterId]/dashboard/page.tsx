@@ -1,0 +1,1 @@
+export default function DashboardPage({ params }: { params: { characterId: string } }) { return <main className="p-8"><h2>Dashboard {params.characterId}</h2><div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4"><div className="card">Баланс</div><div className="card">Бюджеты</div><div className="card">Цели</div></div></main>; }
