@@ -1,0 +1,1 @@
+export default function TransactionsPage({ params }: { params: { characterId: string } }) { return <main className="p-8"><h2>Transactions {params.characterId}</h2><div className="card mt-4">Список операций, фильтры, soft-delete/restore, CSV import/export.</div></main>; }
